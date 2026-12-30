@@ -54,3 +54,11 @@ Voir [IA.md](IA.md).
 ## Licence
 
 Projet pédagogique INNIA.
+
+## Qualité
+
+- Tests : `python -m pytest --cov` (couverture mesurée : 92,80 %, seuil 80 %)
+- Lint et formatage : `ruff check .` et `ruff format --check .`
+- CI GitHub Actions (`.github/workflows/ci.yml`) : lint, tests et
+  couverture sur Python 3.12 et 3.15, analyse SonarQube Cloud quand le
+  secret `SONAR_TOKEN` est configuré.

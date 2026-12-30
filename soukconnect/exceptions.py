@@ -31,3 +31,7 @@ class TransitionInterdite(ErreurSoukConnect):
 
 class PaiementRefuse(ErreurSoukConnect):
     """Le moyen de paiement a refusé le débit."""
+
+
+class CodePromoInvalide(ErreurSoukConnect):
+    """Le code promo ne peut pas s'appliquer : expiré ou minimum non atteint."""
