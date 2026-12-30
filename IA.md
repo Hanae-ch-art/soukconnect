@@ -12,3 +12,4 @@ Une entrée par usage de l'IA, avec ce qui a été vérifié.
 | 2026-12-30 | Muse | Squelettes du TP5 (catégories en arbre, arbre binaire de prix, code des courbes de mesures) et de leurs tests, déclarés ici comme demandé en zone orange | Suite de tests relancée, mesures exécutées et rapport comparé aux prédictions |
 | 2026-12-30 | Muse | Aide à la structuration de la suite de tests du TP6 (fixtures, doublures) et à la configuration couverture/CI/SonarQube ; couverture mesurée : 92,80 % | Suite de tests relancée avec couverture, seuil de 80 % atteint |
 | 2026-12-30 | Muse | Troisième relecteur et aide à l'implémentation des user stories du TP7 (US-31 à US-36) à partir des critères d'acceptation | Tests d'acceptation de chaque story relancés, suite complète verte |
+| 2026-12-30 | Muse | Squelettes et DTO de l'API du TP8 déclarés (zone orange), assistant RAG TF-IDF ; aucune donnée personnelle utilisée | Tests API et assistant relancés, évaluation hit@1/hit@3 vérifiée |
