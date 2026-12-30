@@ -1,0 +1,16 @@
+[
+  {"question": "Puis-je payer en espèces ?", "source": "paiement.md › Moyens de paiement acceptés"},
+  {"question": "Mon numéro de carte est-il conservé ?", "source": "paiement.md › Sécurité du paiement par carte"},
+  {"question": "Comment utiliser un code promo ?", "source": "paiement.md › Codes promo"},
+  {"question": "Combien coûte la livraison à Casablanca ?", "source": "livraison.md › Frais de livraison"},
+  {"question": "La livraison est-elle offerte pour les grosses commandes ?", "source": "livraison.md › Frais de livraison"},
+  {"question": "Quel est le délai de livraison d'un tapis sur mesure ?", "source": "livraison.md › Délais de livraison"},
+  {"question": "Comment suivre ma commande ?", "source": "livraison.md › Suivi de commande"},
+  {"question": "Puis-je retourner un produit ?", "source": "retours.md › Retourner un produit"},
+  {"question": "Puis-je retourner un tapis sur mesure ?", "source": "retours.md › Produits sur mesure"},
+  {"question": "Mon produit est arrivé endommagé, que faire ?", "source": "retours.md › Produit endommagé"},
+  {"question": "Quelles coopératives vendent sur SoukConnect ?", "source": "cooperatives.md › Qui sont les coopératives"},
+  {"question": "Qui peut publier un avis sur un produit ?", "source": "cooperatives.md › Avis clients"},
+  {"question": "Comment une coopérative peut-elle vendre sur SoukConnect ?", "source": "cooperatives.md › Vendre sur SoukConnect"},
+  {"question": "Le paiement à la livraison est-il limité ?", "source": "paiement.md › Moyens de paiement acceptés"}
+]
