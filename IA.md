@@ -7,3 +7,4 @@ Une entrée par usage de l'IA, avec ce qui a été vérifié.
 |---|---|---|---|
 | 2026-12-30 | Muse | Aide à la préparation du poste et à la structure initiale du TP1 | Tests lancés localement, fichiers relus avant commit |
 | 2026-12-30 | Muse | Squelettes du modèle objet du TP2 (Produit, Cooperative, Client, Panier, Commande) et de leurs tests, déclarés ici comme demandé en zone orange | Suite de tests relancée, invariants vérifiés : stock jamais négatif, prix en Decimal, réservation tout ou rien, transitions de statut |
+| 2026-12-30 | Muse | Squelettes du TP3 (hiérarchie des produits, moyens de paiement, remises) et de leurs tests, déclarés ici comme demandé en zone orange | Suite de tests relancée, Liskov et polymorphisme vérifiés : produit numérique à 0 kg, commande acceptant les quatre moyens de paiement |
