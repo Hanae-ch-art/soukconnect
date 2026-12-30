@@ -71,3 +71,35 @@ Projet pédagogique INNIA.
 - US-34 · Liste de favoris (50 produits au plus)
 - US-35 · Export des ventes d'une coopérative (CSV et texte)
 - US-36 · Frais de livraison par ville (25 DH à Casablanca et Rabat)
+
+## API web et assistant (TP8)
+
+Lancer l'application : `uvicorn soukconnect.api:app --reload`, puis
+ouvrir http://127.0.0.1:8000/ (interface) ou http://127.0.0.1:8000/docs
+(documentation OpenAPI). Évaluer l'assistant :
+`python -m mesures.evaluer_assistant` (hit@1 93 %, hit@3 100 % sur
+14 cas).
+
+| Méthode | Ressource | Succès | Erreurs |
+| --- | --- | --- | --- |
+| GET | /api/v1/produits?q=&categorie=&prixMin=&prixMax= | 200 | 422 |
+| GET | /api/v1/produits/{sku} | 200 | 404 |
+| GET | /api/v1/categories | 200 | |
+| POST | /api/v1/paniers | 201 | |
+| POST | /api/v1/paniers/{id}/lignes | 200 | 404, 409, 422 |
+| DELETE | /api/v1/paniers/{id}/lignes/{sku} | 200 | 404 |
+| POST | /api/v1/commandes | 201 | 400, 402, 409 |
+| GET | /api/v1/commandes/{numero} | 200 | 403, 404 |
+| POST | /api/v1/commandes/{numero}/expedition | 200 | 404, 409 |
+| DELETE | /api/v1/commandes/{numero} | 204 | 404, 409 |
+| POST | /api/v1/assistant/questions | 200 | 422 |
+
+Montants en centimes entiers dans les DTO. Architecture : interface
+web → API (validation, DTO) → services (façade commandes, catalogue)
+→ domaine et dépôts en mémoire ; l'assistant RAG TF-IDF répond depuis
+`donnees/faq/` avec sources, seuil de pertinence et filtre
+anti-injection, sans clé API (Ollama local optionnel via `SOUK_IA`).
+
+Limites connues : données en mémoire (perdues au redémarrage), pas
+d'authentification réelle (`X-Client-Email` simulé), stock concurrent
+non protégé.

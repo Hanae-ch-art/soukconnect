@@ -1,24 +1,36 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SoukConnect : les produits des coopératives d'artisans marocains, en direct.">
-  <title>SoukConnect · Coopératives d'artisans</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoukConnect — coopératives d'artisans</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>SoukConnect</h1>
-    <p>Les coopératives d'artisans marocains, en ligne.</p>
-  </header>
-  <main>
-    <section>
-      <h2>Bientôt en ligne</h2>
-      <p>Huile d'argan d'Essaouira, poterie de Safi, tapis du Moyen Atlas : le catalogue arrive.</p>
-    </section>
-  </main>
-  <footer>
-    <p>Projet M114 · INNIA · Université Hassan 1er, Settat</p>
-  </footer>
+<header><h1>SoukConnect</h1><p>Les coopératives d'artisans, en direct.</p></header>
+<main>
+  <section>
+    <h2>Catalogue</h2>
+    <label>Prix maximum (DH) <input id="prix-max" type="number" min="0" step="10"></label>
+    <button id="filtrer">Filtrer</button>
+    <div id="produits"></div>
+  </section>
+  <section>
+    <h2>Panier</h2>
+    <ul id="panier"></ul>
+    <p id="total-panier"></p>
+    <label>Numéro de carte <input id="carte" value="4111 1111 1111 1111"></label>
+    <button id="commander">Commander</button>
+    <p id="commande"></p>
+  </section>
+  <section>
+    <h2>Assistant</h2>
+    <label>Question <input id="question" placeholder="Puis-je payer en espèces ?"></label>
+    <button id="demander">Demander</button>
+    <p id="reponse"></p>
+    <p id="sources"></p>
+  </section>
+</main>
+<script src="app.js"></script>
 </body>
 </html>

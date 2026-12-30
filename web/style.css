@@ -1,0 +1,4 @@
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem; }
+#produits { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
+.carte { border: 1px solid #ccc; border-radius: 0.5rem; padding: 1rem; }
+button { cursor: pointer; }
