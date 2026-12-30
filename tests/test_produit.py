@@ -6,12 +6,12 @@ import pytest
 
 from soukconnect.cooperative import Cooperative
 from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 
-def creer_huile(stock: int = 10) -> Produit:
+def creer_huile(stock: int = 10) -> ProduitEnStock:
     cooperative = Cooperative("Coopérative Argan Mogador", "Essaouira")
-    return Produit("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock, cooperative)
+    return ProduitEnStock("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock, cooperative)
 
 
 def test_attributs_conserves() -> None:
@@ -25,18 +25,18 @@ def test_attributs_conserves() -> None:
 @pytest.mark.parametrize("sku", ["arg-250", "ARG250", "AR-250", "ARG-1", ""])
 def test_sku_invalide(sku: str) -> None:
     with pytest.raises(ValueError):
-        Produit(sku, "Huile", Decimal("10"))
+        ProduitEnStock(sku, "Huile", Decimal("10"))
 
 
 @pytest.mark.parametrize("prix", [Decimal("0"), Decimal("-5")])
 def test_prix_non_positif(prix: Decimal) -> None:
     with pytest.raises(ValueError):
-        Produit("ARG-250", "Huile", prix)
+        ProduitEnStock("ARG-250", "Huile", prix)
 
 
 def test_prix_float_refuse() -> None:
     with pytest.raises(TypeError):
-        Produit("ARG-250", "Huile", 149.90)  # type: ignore[arg-type]
+        ProduitEnStock("ARG-250", "Huile", 149.90)  # type: ignore[arg-type]
 
 
 def test_reserver_diminue_le_stock() -> None:
