@@ -41,7 +41,7 @@ class Cooperative:
 
     def valeur_stock(self) -> Decimal:
         """Valeur totale du stock publié, en dirhams."""
-        return sum((p.prix * p.stock for p in self._produits), Decimal("0"))
+        return sum((p.valeur_stock() for p in self._produits), Decimal("0"))
 
     def __repr__(self) -> str:
         return f"Cooperative(nom={self._nom!r}, ville={self._ville!r})"
