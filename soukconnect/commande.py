@@ -1,6 +1,7 @@
 """La commande et son cycle de vie.
 
-Trois décisions de conception :
+La commande interroge produits, moyen de paiement et remise sans
+connaître leur classe : aucun isinstance, que du polymorphisme.
 - tout ou rien : si une ligne ne peut pas être réservée, les
   réservations déjà faites sont défaites ;
 - prix figé : chaque ligne copie le prix au moment de la commande ;
@@ -14,8 +15,10 @@ from enum import Enum
 
 from soukconnect.client import Client
 from soukconnect.exceptions import PanierVide, StockInsuffisant, TransitionInterdite
+from soukconnect.paiement import MoyenPaiement, RecuPaiement
 from soukconnect.panier import Panier
 from soukconnect.produit import Produit
+from soukconnect.remise import PolitiqueRemise, SansRemise
 
 SEUIL_LIVRAISON_GRATUITE = Decimal("500")
 FRAIS_LIVRAISON = Decimal("35")
@@ -55,17 +58,24 @@ class Commande:
 
     _numeros = itertools.count(1001)
 
-    def __init__(self, client: Client, lignes: list[LigneCommande]) -> None:
+    def __init__(
+        self,
+        client: Client,
+        lignes: list[LigneCommande],
+        remise: PolitiqueRemise | None = None,
+    ) -> None:
         if not lignes:
             raise PanierVide("Une commande doit contenir au moins une ligne")
         self._numero = f"SC-{next(Commande._numeros)}"
         self._client = client
         self._lignes = tuple(lignes)
+        self._remise = remise or SansRemise()
+        self._recu: RecuPaiement | None = None
         self._statut = StatutCommande.EN_ATTENTE
         self._historique = [StatutCommande.EN_ATTENTE]
 
     @classmethod
-    def depuis_panier(cls, panier: Panier) -> "Commande":
+    def depuis_panier(cls, panier: Panier, remise: PolitiqueRemise | None = None) -> "Commande":
         """Crée la commande, réserve le stock (tout ou rien) et vide le panier."""
         if panier.est_vide():
             raise PanierVide("Le panier est vide")
@@ -82,7 +92,7 @@ class Commande:
             LigneCommande(ligne.produit, ligne.produit.prix, ligne.quantite)
             for ligne in panier.lignes
         ]
-        commande = cls(panier.client, lignes)
+        commande = cls(panier.client, lignes, remise)
         panier.vider()
         return commande
 
@@ -106,10 +116,24 @@ class Commande:
     def historique(self) -> tuple[StatutCommande, ...]:
         return tuple(self._historique)
 
+    @property
+    def recu(self) -> RecuPaiement | None:
+        return self._recu
+
     def sous_total(self) -> Decimal:
-        return sum((ligne.sous_total() for ligne in self._lignes), Decimal("0"))
+        """Sous-total après remise."""
+        brut = sum((ligne.sous_total() for ligne in self._lignes), Decimal("0"))
+        return self._remise.appliquer(brut)
+
+    def poids_kg(self) -> Decimal:
+        return sum(
+            (ligne.produit.poids_kg * ligne.quantite for ligne in self._lignes),
+            Decimal("0"),
+        )
 
     def frais_livraison(self) -> Decimal:
+        if self.poids_kg() == 0:
+            return Decimal("0")
         if self.sous_total() > SEUIL_LIVRAISON_GRATUITE:
             return Decimal("0")
         return FRAIS_LIVRAISON
@@ -117,17 +141,28 @@ class Commande:
     def total(self) -> Decimal:
         return self.sous_total() + self.frais_livraison()
 
-    def _changer_statut(self, nouveau: StatutCommande) -> None:
+    def delai_livraison_jours(self) -> int:
+        return max(ligne.produit.delai_livraison_jours() for ligne in self._lignes)
+
+    def _verifier_transition(self, nouveau: StatutCommande) -> None:
         if nouveau not in TRANSITIONS[self._statut]:
             raise TransitionInterdite(
                 f"{self._numero} : impossible de passer de "
                 f"« {self._statut.value} » à « {nouveau.value} »"
             )
+
+    def _changer_statut(self, nouveau: StatutCommande) -> None:
+        self._verifier_transition(nouveau)
         self._statut = nouveau
         self._historique.append(nouveau)
 
-    def payer(self) -> None:
+    def payer(self, moyen: MoyenPaiement) -> RecuPaiement:
+        """Paie avec le moyen donné ; un refus laisse la commande en attente."""
+        self._verifier_transition(StatutCommande.PAYEE)
+        recu = moyen.payer(self.total())
+        self._recu = recu
         self._changer_statut(StatutCommande.PAYEE)
+        return recu
 
     def expedier(self) -> None:
         self._changer_statut(StatutCommande.EXPEDIEE)
