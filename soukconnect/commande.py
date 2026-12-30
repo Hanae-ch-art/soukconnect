@@ -15,13 +15,11 @@ from enum import Enum
 
 from soukconnect.client import Client
 from soukconnect.exceptions import PanierVide, StockInsuffisant, TransitionInterdite
+from soukconnect.livraison import LivraisonStandard, PolitiqueLivraison
 from soukconnect.paiement import MoyenPaiement, RecuPaiement
 from soukconnect.panier import Panier
 from soukconnect.produit import Produit
 from soukconnect.remise import PolitiqueRemise, SansRemise
-
-SEUIL_LIVRAISON_GRATUITE = Decimal("500")
-FRAIS_LIVRAISON = Decimal("35")
 
 
 class StatutCommande(Enum):
@@ -63,6 +61,7 @@ class Commande:
         client: Client,
         lignes: list[LigneCommande],
         remise: PolitiqueRemise | None = None,
+        livraison: PolitiqueLivraison | None = None,
     ) -> None:
         if not lignes:
             raise PanierVide("Une commande doit contenir au moins une ligne")
@@ -70,12 +69,18 @@ class Commande:
         self._client = client
         self._lignes = tuple(lignes)
         self._remise = remise or SansRemise()
+        self._livraison = livraison or LivraisonStandard()
         self._recu: RecuPaiement | None = None
         self._statut = StatutCommande.EN_ATTENTE
         self._historique = [StatutCommande.EN_ATTENTE]
 
     @classmethod
-    def depuis_panier(cls, panier: Panier, remise: PolitiqueRemise | None = None) -> "Commande":
+    def depuis_panier(
+        cls,
+        panier: Panier,
+        remise: PolitiqueRemise | None = None,
+        livraison: PolitiqueLivraison | None = None,
+    ) -> "Commande":
         """Crée la commande, réserve le stock (tout ou rien) et vide le panier."""
         if panier.est_vide():
             raise PanierVide("Le panier est vide")
@@ -92,7 +97,7 @@ class Commande:
             LigneCommande(ligne.produit, ligne.produit.prix, ligne.quantite)
             for ligne in panier.lignes
         ]
-        commande = cls(panier.client, lignes, remise)
+        commande = cls(panier.client, lignes, remise, livraison)
         panier.vider()
         return commande
 
@@ -132,11 +137,7 @@ class Commande:
         )
 
     def frais_livraison(self) -> Decimal:
-        if self.poids_kg() == 0:
-            return Decimal("0")
-        if self.sous_total() > SEUIL_LIVRAISON_GRATUITE:
-            return Decimal("0")
-        return FRAIS_LIVRAISON
+        return self._livraison.frais(self)
 
     def total(self) -> Decimal:
         return self.sous_total() + self.frais_livraison()
