@@ -45,7 +45,7 @@ soukconnect/
 | Rôle | Nom | Compte GitHub |
 |---|---|---|
 | Pilote | Hanae | Hanae-ch-art |
-| Copilote | À compléter | À compléter |
+| Copilote |Mouhssine lakhdissi| mlakhdissi |
 
 ## Journal IA
 
