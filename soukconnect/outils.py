@@ -18,7 +18,8 @@ def formater_prix(montant: Decimal) -> str:
     >>> formater_prix(Decimal("149.9"))
     '149,90 DH'
     """
-    return f"{arrondir(montant):.2f}".replace(".", ",") + " DH"
+    entier, _, decimales = f"{arrondir(montant):,.2f}".partition(".")
+    return entier.replace(",", " ") + "," + decimales + " DH"
 
 
 def sans_accents(texte: str) -> str:
