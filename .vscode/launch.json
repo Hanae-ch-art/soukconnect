@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "SoukConnect API",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["soukconnect.api:app", "--reload"],
+      "justMyCode": true
+    },
+    {
+      "name": "Démo console",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "soukconnect.demo",
+      "justMyCode": true
+    }
+  ]
+}
