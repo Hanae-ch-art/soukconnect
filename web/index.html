@@ -3,34 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SoukConnect — coopératives d'artisans</title>
+<title>SoukConnect — coopératives d'artisans du Maroc</title>
+<meta name="description" content="Achetez en direct auprès des coopératives d'artisans : argan, poterie, tapis, maroquinerie et ateliers en ligne.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>SoukConnect</h1><p>Les coopératives d'artisans, en direct.</p></header>
+<header class="barre">
+  <a class="logo" href="#">Souk<span>Connect</span></a>
+  <nav>
+    <a href="#catalogue">Catalogue</a>
+    <a href="#assistant">Assistant</a>
+    <button id="ouvrir-panier" class="bouton-panier" type="button">
+      Panier <span id="compteur-panier" class="compteur">0</span>
+    </button>
+  </nav>
+</header>
+<section class="hero">
+  <div>
+    <h1>Les coopératives d'artisans, en direct.</h1>
+    <p>Huile d'argan d'Essaouira, poterie de Safi, tapis d'Azilal,
+       maroquinerie de Fès : chaque produit indique la coopérative
+       qui l'a fabriqué, et le prix que vous payez lui revient.</p>
+    <a class="bouton-principal" href="#catalogue">Découvrir le catalogue</a>
+  </div>
+</section>
 <main>
-  <section>
+  <section id="catalogue">
     <h2>Catalogue</h2>
-    <label>Prix maximum (DH) <input id="prix-max" type="number" min="0" step="10"></label>
-    <button id="filtrer">Filtrer</button>
-    <div id="produits"></div>
+    <form id="filtres" class="filtres">
+      <label>Recherche
+        <input id="recherche" type="search" placeholder="argan, tajine, tapis…">
+      </label>
+      <label>Catégorie
+        <select id="categorie"><option value="">Toutes</option></select>
+      </label>
+      <label>Prix maximum (DH)
+        <input id="prix-max" type="number" min="0" step="10" placeholder="Sans limite">
+      </label>
+      <label>Trier par
+        <select id="tri">
+          <option value="prix">Prix croissant</option>
+          <option value="prix-desc">Prix décroissant</option>
+          <option value="nom">Nom</option>
+        </select>
+      </label>
+      <button type="submit">Filtrer</button>
+    </form>
+    <p id="resultat" class="resultat" role="status"></p>
+    <div id="produits" class="grille"></div>
   </section>
-  <section>
-    <h2>Panier</h2>
-    <ul id="panier"></ul>
-    <p id="total-panier"></p>
-    <label>Numéro de carte <input id="carte" value="4111 1111 1111 1111"></label>
-    <button id="commander">Commander</button>
-    <p id="commande"></p>
-  </section>
-  <section>
-    <h2>Assistant</h2>
-    <label>Question <input id="question" placeholder="Puis-je payer en espèces ?"></label>
-    <button id="demander">Demander</button>
-    <p id="reponse"></p>
-    <p id="sources"></p>
+  <section id="assistant">
+    <h2>Une question ?</h2>
+    <p>Notre assistant répond à partir des documents de la boutique
+       (paiement, livraison, retours, coopératives) et cite ses sources.</p>
+    <div id="conversation" class="conversation" aria-live="polite"></div>
+    <form id="formulaire-question" class="question">
+      <input id="question" placeholder="Puis-je payer en espèces ?" maxlength="300" required>
+      <button type="submit">Demander</button>
+    </form>
   </section>
 </main>
+<aside id="panier" class="tiroir" aria-label="Panier">
+  <div class="tiroir-entete">
+    <h2>Votre panier</h2>
+    <button id="fermer-panier" type="button" aria-label="Fermer">×</button>
+  </div>
+  <ul id="lignes-panier" class="lignes"></ul>
+  <p id="panier-vide">Votre panier est vide.</p>
+  <p class="total">Sous-total : <strong id="total-panier">0,00 DH</strong></p>
+  <p class="note">Livraison offerte dès 500 DH d'achat (25 DH à Casablanca et Rabat, sinon 35 DH).</p>
+  <form id="commande-formulaire">
+    <label>Nom <input id="nom" value="Client invité" required></label>
+    <label>E-mail <input id="email" type="email" value="invite@example.ma" required></label>
+    <label>Ville <input id="ville" value="Casablanca" required></label>
+    <label>Moyen de paiement
+      <select id="moyen">
+        <option value="carte">Carte bancaire</option>
+        <option value="livraison">Espèces à la livraison</option>
+        <option value="virement">Virement</option>
+        <option value="mobile">Paiement mobile</option>
+      </select>
+    </label>
+    <label id="champ-carte">Numéro de carte
+      <input id="carte" value="4111 1111 1111 1111" inputmode="numeric">
+    </label>
+    <label id="champ-telephone" hidden>Téléphone
+      <input id="telephone" placeholder="06 12 34 56 78" inputmode="tel">
+    </label>
+    <button id="commander" class="bouton-principal" type="submit">Commander</button>
+  </form>
+  <p id="message-commande" role="status"></p>
+</aside>
+<div id="voile" class="voile" hidden></div>
+<footer>
+  <p>SoukConnect — projet pédagogique INNIA, module M114.
+     API documentée sur <a href="/docs">/docs</a>.</p>
+</footer>
 <script src="app.js"></script>
 </body>
 </html>

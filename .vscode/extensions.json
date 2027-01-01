@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "charliermarsh.ruff",
+    "sonarsource.sonarlint-vscode",
+    "bierner.markdown-mermaid",
+    "ritwickdey.liveserver",
+    "ms-ceintl.vscode-language-pack-fr"
+  ]
+}
